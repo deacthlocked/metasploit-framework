@@ -1,10 +1,60 @@
+#!/usr/bin/env python3
+import argparse
+from pathlib import Path
+import matplotlib.pyplot as plt
+import pandas as pd
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Compara telemetría de múltiples corridas en CSV."
+    )
+    parser.add_argument("csv_files", nargs="+", help="Rutas a archivos CSV de corridas")
+    parser.add_argument(
+        "--x-col", default="timestamp", help="Columna del eje X (por defecto: timestamp)"
+    )
+    parser.add_argument(
+        "--y-col", default="value", help="Columna del eje Y (por defecto: value)"
+    )
+    parser.add_argument(
+        "--save", default=None, help="Ruta de salida para guardar la gráfica (ej. comparativa_corridas.png)"
+    )
+    args = parser.parse_args()
+
+    fig, ax = plt.subplots(figsize=(10, 5))
+
+    for csv_path in args.csv_files:
+        path = Path(csv_path)
+        df = pd.read_csv(path)
+        if args.x_col not in df.columns or args.y_col not in df.columns:
+            raise ValueError(
+                f"Faltan columnas '{args.x_col}' o '{args.y_col}' en {path}. "
+                f"Columnas disponibles: {list(df.columns)}"
+            )
+        ax.plot(df[args.x_col], df[args.y_col], label=path.stem)
+
+    ax.set_title("Comparativa de corridas")
+    ax.set_xlabel(args.x_col)
+    ax.set_ylabel(args.y_col)
+    ax.legend()
+    ax.grid(True, linestyle="--", alpha=0.5)
+    fig.tight_layout()
+
+    if args.save:
+        fig.savefig(args.save, dpi=150)
+        print(f"Gráfica guardada en: {args.save}")
+    else:
+        plt.show()
+
+
+if __name__ == "__main__":
+    main()
 import argparse
 import csv
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-
 
 def reference_trajectory(
     t: np.ndarray,
