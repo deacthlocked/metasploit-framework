@@ -6,7 +6,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-
+python3 plot_telemetry.py vuelo.csv --radius 25.0 --omega-orbit 0.25 --z-ref -60.0
 
 def reference_trajectory(
     t: np.ndarray,
@@ -450,7 +450,6 @@ def main() -> None:
         altitude_positive=not args.ned_z,
         save_path=args.save,
     )
-
 
 if __name__ == "__main__":
     main()
