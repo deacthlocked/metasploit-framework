@@ -1,5 +1,6 @@
 #!/bin/bash -exu
 set -o pipefail
+python3 plot_telemetry.py vuelo.csv --save vuelo_metricas.png
 bundle install
 bundle exec ruby tools/modules/update_payload_cached_sizes.rb
 rm -f db/modules_metadata_base.json
