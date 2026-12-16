@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
-
+python3 plot_telemetry.py corrida_seed1.csv corrida_seed2.csv corrida_seed3.csv --save comparativa_corridas.png
 
 def main() -> None:
     parser = argparse.ArgumentParser(
