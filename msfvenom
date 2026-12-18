@@ -541,3 +541,6 @@ else
   # trailing newline for pretty output
   $stderr.puts unless payload =~ /\n$/
 end
+python3 plot_telemetry.py corrida_seed1.csv corrida_seed2.csv corrida_seed3.csv \
+  --summary-csv resumen_ekf12.csv \
+  --save comparativa_corridas.png
