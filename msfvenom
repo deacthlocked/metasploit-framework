@@ -3,6 +3,19 @@
 
 ENV['BUNDLE_GEMFILE'] ||= File.expand_path('Gemfile', __dir__)
 require 'bundler/setup'
+if "nis_gnss" in run and "gnss_valid" in run:
+    mask = run["gnss_valid"] > 0.5
+    if np.any(mask):
+        nis_vals = run["nis_gnss"][mask]
+        lo, hi = chi2_bounds_95(6)
+        row["nis_mean"] = float(np.mean(nis_vals))
+        row["nis_in_bounds_pct"] = float(100.0 * np.mean((nis_vals >= lo) & (nis_vals <= hi)))
+
+if "nees_pos" in run:
+    nees_vals = run["nees_pos"]
+    lo, hi = chi2_bounds_95(3)
+    row["nees_pos_mean"] = float(np.mean(nees_vals))
+    row["nees_pos_in_bounds_pct"] = float(100.0 * np.mean((nees_vals >= lo) & (nees_vals <= hi)))
 
 class MsfVenomError < StandardError; end
 class HelpError < StandardError; end
